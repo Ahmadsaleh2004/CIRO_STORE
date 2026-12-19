@@ -25,6 +25,7 @@
     'js/core/ui.js',
     'js/core/flash-toast.js',
     'js/core/theme.js',
+    'js/core/no-zoom.js',
     'js/features/auth.js',
     'js/admin/products.js',
     'js/admin/branding.js',

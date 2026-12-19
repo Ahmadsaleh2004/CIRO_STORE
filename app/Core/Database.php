@@ -115,8 +115,10 @@ class Database
     /**
      * The PDO options for an encrypted, verified connection — or none, when $caPath is empty.
      *
-     * Aiven, where the live database runs, refuses unencrypted connections outright
-     * (require_secure_transport). The CA is passed so the server's certificate is CHECKED,
+     * TiDB Cloud, where the live database runs, refuses unencrypted connections on its
+     * public endpoint. Its certificate chains to a public root, so on the live server
+     * DB_SSL_CA points at the system bundle (/etc/ssl/certs/ca-certificates.crt) rather
+     * than at a provider-specific file. The CA is passed so the server's certificate is CHECKED,
      * not merely accepted: encryption without verification stops a passive eavesdropper but
      * hands the password to anyone able to answer in the server's place.
      *

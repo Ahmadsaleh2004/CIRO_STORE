@@ -146,7 +146,7 @@ final class ErrorPage
         }
 
         echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-           . '<meta name="viewport" content="width=device-width,initial-scale=1">'
+           . '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">'
            . '<title>405 — Method Not Allowed</title></head>'
            . '<body style="font-family:system-ui,sans-serif;text-align:center;padding:60px">'
            . '<h1>405</h1><p>The request method is not supported for this resource.</p>'
@@ -188,7 +188,7 @@ final class ErrorPage
         }
 
         echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-           . '<meta name="viewport" content="width=device-width,initial-scale=1">'
+           . '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">'
            . '<title>429 — Too Many Requests</title></head>'
            . '<body style="font-family:system-ui,sans-serif;text-align:center;padding:60px">'
            . '<h1>429</h1><p>Too many requests in a short time. Please wait a moment and try again.</p>'
@@ -256,7 +256,7 @@ final class ErrorPage
             require $page;
         } else {
             echo '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8">'
-               . '<meta name="viewport" content="width=device-width,initial-scale=1">'
+               . '<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">'
                . '<title>' . $status . ' — Service Unavailable</title></head>'
                . '<body style="font-family:system-ui,sans-serif;text-align:center;padding:60px">'
                . '<h1>' . $status . '</h1>'

@@ -145,6 +145,7 @@ $csrfToken = generateCsrfToken();
         'js/core/ui.js',
         'js/core/flash-toast.js',
         'js/core/theme.js',
+        'js/core/no-zoom.js',
         'js/core/modal-input-colors.js',
         'js/store/slider-chunk.js',
         'js/features/cart.js',

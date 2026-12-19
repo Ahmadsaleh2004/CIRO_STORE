@@ -59,6 +59,7 @@ const BUNDLES = {
         'core/ui.js',
         'core/flash-toast.js',
         'core/theme.js',
+        'core/no-zoom.js',
         'core/modal-input-colors.js',
         // Colours the variant buttons from data-swatch through the CSSOM — a variant's
         // colour comes from the database so it cannot become a class, and a style= cannot
@@ -86,6 +87,7 @@ const BUNDLES = {
         'core/ui.js',
         'core/flash-toast.js',
         'core/theme.js',
+        'core/no-zoom.js',
         'features/auth.js',
         'admin/products.js',
         'admin/branding.js',

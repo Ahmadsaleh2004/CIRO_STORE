@@ -16,7 +16,7 @@ use PDOStatement;
  *
  * In most places MySQL does not care — '5' = 5 in a WHERE. But LEAST() compares its
  * arguments as strings as soon as one of them is a string, and as strings '10' < '3'. The
- * cart caps a quantity with LEAST(?, stock, 99), so on MySQL — which is what Aiven runs —
+ * cart caps a quantity with LEAST(?, stock, 99), so on MySQL — and on TiDB, which the live site runs —
  * adding 3 of a product with 10 in stock stored 10, and the stock ceiling stopped working:
  * eleven cart tests failed in CI (MySQL 8.4) while passing on the MariaDB of the
  * development machine, which compares the same expression as numbers.

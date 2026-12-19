@@ -11,7 +11,7 @@
 <html lang="<?= htmlspecialchars($data['htmlLang'] ?? 'en') ?>" dir="<?= htmlspecialchars($data['htmlDir'] ?? 'ltr') ?>">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     
     <?php // Make sure the controller passes a variable named $data['title'] ?>
     <title><?= htmlspecialchars($data['title'] ?? 'Cairo Store') ?></title>

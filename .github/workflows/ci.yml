@@ -80,18 +80,14 @@ jobs:
         # here is not a guarantee, but a break at either end is a break someone will hit.
         php: ['8.2', '8.5']
 
+    # The same database the live site runs: TiDB (TiDB Cloud Starter, Frankfurt). The
+    # image is the server alone — no shell, no client — so it has no health check of its
+    # own; the "Wait for TiDB" step below polls it from the runner, and creates the
+    # database, which the image has no environment variable for. Root has no password.
     services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
-          MYSQL_DATABASE: ciro_db
-        ports: ['3306:3306']
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1"
-          --health-interval=10s
-          --health-timeout=5s
-          --health-retries=10
+      tidb:
+        image: pingcap/tidb:v8.5.1
+        ports: ['4000:4000']
 
     steps:
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
@@ -130,25 +126,28 @@ jobs:
           APP_URL=http://127.0.0.1:8080
           APP_NAME=Cairo Store
           DB_HOST=127.0.0.1
-          DB_PORT=3306
+          DB_PORT=4000
           DB_DATABASE=ciro_db
           DB_USERNAME=root
           DB_PASSWORD=
           EOF
 
-      - name: Wait for MySQL
+      - name: Wait for TiDB
         run: |
-          for i in $(seq 1 30); do
-            mysqladmin ping -h 127.0.0.1 -u root --silent && exit 0
+          for i in $(seq 1 60); do
+            if mysqladmin ping -h 127.0.0.1 -P 4000 -u root --silent; then
+              mysql -h 127.0.0.1 -P 4000 -u root -e 'CREATE DATABASE IF NOT EXISTS ciro_db'
+              exit 0
+            fi
             sleep 2
           done
-          echo "MySQL did not respond"; exit 1
+          echo "TiDB did not respond"; exit 1
 
       # The schema is loaded into the development database as well, so the application
       # pages the HTTP test hits actually work. The test database (ciro_db_test) is built by
       # tests/bootstrap.php itself.
       - name: Load the schema
-        run: mysql -h 127.0.0.1 -u root ciro_db < tests/fixtures/schema.sql
+        run: mysql -h 127.0.0.1 -P 4000 -u root ciro_db < tests/fixtures/schema.sql
 
       # The reference schema already carries the effect of the seven migrations, so they
       # are recorded as applied without being run. After that nothing may remain pending: a
@@ -433,16 +432,11 @@ jobs:
   lighthouse:
     name: Lighthouse
     runs-on: ubuntu-latest
+    # TiDB, as in the tests job — see the note there.
     services:
-      mysql:
-        image: mysql:8.0
-        env:
-          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
-          MYSQL_DATABASE: ciro_db
-        ports: ['3306:3306']
-        options: >-
-          --health-cmd="mysqladmin ping -h 127.0.0.1"
-          --health-interval=10s --health-timeout=5s --health-retries=10
+      tidb:
+        image: pingcap/tidb:v8.5.1
+        ports: ['4000:4000']
     steps:
       # nosemgrep: yaml.github-actions.security.github-actions-mutable-action-tag.github-actions-mutable-action-tag
       - uses: actions/checkout@v7
@@ -473,13 +467,14 @@ jobs:
           APP_DEBUG=false
           APP_URL=http://127.0.0.1:8080
           DB_HOST=127.0.0.1
-          DB_PORT=3306
+          DB_PORT=4000
           DB_DATABASE=ciro_db
           DB_USERNAME=root
           DB_PASSWORD=
           ENVEOF
-          for i in $(seq 1 30); do mysqladmin ping -h 127.0.0.1 -u root --silent && break; sleep 2; done
-          mysql -h 127.0.0.1 -u root ciro_db < tests/fixtures/schema.sql
+          for i in $(seq 1 60); do mysqladmin ping -h 127.0.0.1 -P 4000 -u root --silent && break; sleep 2; done
+          mysql -h 127.0.0.1 -P 4000 -u root -e 'CREATE DATABASE IF NOT EXISTS ciro_db'
+          mysql -h 127.0.0.1 -P 4000 -u root ciro_db < tests/fixtures/schema.sql
 
       # The router serves real files itself and sends the rest to index.php — what .htaccess
       # does under Apache. With index.php as the router every stylesheet and script 404'd,

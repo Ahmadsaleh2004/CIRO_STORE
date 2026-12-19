@@ -35,6 +35,9 @@ body {
 /* ── Global overflow guard ── */
 html {
     overflow-x: hidden;
+    /* No pinch and no double-tap zoom on phones — the owner's decision; the reasons and
+       the other two layers are in js/core/no-zoom.js. One-finger scrolling is untouched. */
+    touch-action: pan-x pan-y;
 }
 
 /* body already has overflow-x: hidden via existing rule */
