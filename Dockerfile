@@ -28,7 +28,7 @@
 # restores an older layer from cache would silently reintroduce the hole. The pin makes the
 # running version a fact in the file, and Dependabot still raises the next bump as a PR.
 
-FROM php:8.5.12-apache
+FROM php:8.6.0-apache
 
 # ── The PHP extensions ───────────────────────────────────────
 # pdo_mysql is the only one needing installation; mbstring and json are built into the
